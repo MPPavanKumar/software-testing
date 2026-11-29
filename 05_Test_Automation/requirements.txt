@@ -1,0 +1,19 @@
+﻿# CareerPilot AI — Test Automation Requirements
+# Install with: pip install -r requirements.txt
+
+# API Testing
+pytest>=7.4.0
+requests>=2.31.0
+pytest-html>=4.1.0
+python-dotenv>=1.0.1
+
+# Selenium UI Testing
+selenium>=4.15.0
+webdriver-manager>=4.0.1
+
+# Excel report generation
+openpyxl>=3.1.2
+
+# Utilities
+pytest-ordering>=0.6
+colorama>=0.4.6
