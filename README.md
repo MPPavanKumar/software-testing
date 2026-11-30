@@ -246,7 +246,7 @@ Software-Testing-Portfolio/
 
 | Role | Name | Contact |
 |---|---|---|
-| Student 1 | **Chandan S T** | USN: 1MS23IS059 |
+| Student 1 | **Chandan S T** | USN: 1MS23IS030 |
 | Student 2 | **M P Pavan Kumar** | USN: 1MS23IS059 |
 | Project Guide | **Mrs. Kavya K S** | Assistant Professor, Dept. of ISE |
 | Institution | **Ramaiah Institute of Technology** | Bengaluru, Karnataka 560054 |
