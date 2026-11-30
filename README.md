@@ -246,11 +246,11 @@ Software-Testing-Portfolio/
 
 | Role | Name | Contact |
 |---|---|---|
-| Lead Tester | [Your Name] | [your.email@institution.edu] |
-| Developer | [Your Name] | [your.email@institution.edu] |
-| Project Guide | [Professor Name] | [guide@institution.edu] |
-| Institution | [College/University Name] | |
-| Batch | [Year] | |
+| Student 1 | **Chandan S T** | USN: 1MS23IS059 |
+| Student 2 | **M P Pavan Kumar** | USN: 1MS23IS059 |
+| Project Guide | **Mrs. Kavya K S** | Assistant Professor, Dept. of ISE |
+| Institution | **Ramaiah Institute of Technology** | Bengaluru, Karnataka 560054 |
+| Subject & Year | **Software Testing** | **2026–2027** |
 
 ---
 
@@ -269,4 +269,5 @@ Software-Testing-Portfolio/
 **Made for academic purposes · CareerPilot AI Testing Portfolio · 2026**
 
 </div>
+
 

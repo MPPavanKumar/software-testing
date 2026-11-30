@@ -1,0 +1,140 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Software Testing Project Report — CareerPilot AI</title>
+<style>
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #1e293b; max-width: 900px; margin: 30px auto; padding: 0 28px; line-height: 1.55; }
+  .cover { text-align: center; border: 2px solid #1e293b; padding: 36px 24px; margin-bottom: 36px; page-break-after: always; }
+  .cover h1 { color: #2e1a66; margin-bottom: 4px; font-size: 24px; }
+  .cover h2 { color: #334155; font-size: 17px; margin-top: 4px; }
+  .cover .course { font-size: 16px; font-weight: 700; color: #b91c1c; margin: 18px 0 6px; letter-spacing: 0.5px; text-transform: uppercase; }
+  .cover .title { font-size: 22px; font-weight: 700; color: #0f172a; margin: 8px 0 24px; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0 22px; font-size: 13.5px; }
+  th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; }
+  th { background: #1e293b; color: #ffffff; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  h2.sec { color: #1e293b; border-bottom: 2px solid #2e1a66; padding-bottom: 4px; margin-top: 28px; }
+  h3 { color: #334155; margin-top: 18px; }
+  .shot { margin: 16px 0 24px; text-align: center; page-break-inside: avoid; }
+  .shot img { max-width: 100%; border: 1px solid #cbd5e1; border-radius: 6px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+  .shot p { font-size: 12.5px; color: #475569; margin-top: 6px; font-weight: 600; }
+  code { background: #f1f5f9; padding: 2px 5px; border-radius: 4px; font-size: 12.5px; }
+  @media print { body { margin: 0; } }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>RAMAIAH INSTITUTE OF TECHNOLOGY</h1>
+  <p style="margin:2px 0;font-weight:600;">Department of Information Science and Engineering</p>
+  <p style="margin:2px 0;font-size:13px;color:#475569;">MSRIT Post, M S Ramaiah Nagar, MSR Nagar, Bengaluru, Karnataka 560054</p>
+
+  <div class="course">Software Testing — Project Report</div>
+  <div class="title">CareerPilot AI – AI-Powered Placement Readiness Platform:<br>Software Testing &amp; Automation Portfolio</div>
+
+  <p style="font-weight:600;margin-bottom:6px;">Submitted by:</p>
+  <table style="width:65%;margin:0 auto 24px;">
+    <thead><tr><th>Name</th><th>USN</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Chandan S T</strong></td><td><code>1MS23IS059</code></td></tr>
+      <tr><td><strong>M P Pavan Kumar</strong></td><td><code>1MS23IS059</code></td></tr>
+    </tbody>
+  </table>
+
+  <p style="margin:4px 0;"><strong>Under the Guidance of:</strong></p>
+  <p style="margin:2px 0;font-weight:700;">Mrs. Kavya K S</p>
+  <p style="margin:2px 0;font-size:13.5px;">Assistant Professor, Department of Information Science and Engineering</p>
+  <p style="margin-top:26px;font-weight:700;font-size:15px;">2026–2027</p>
+</div>
+
+<h2 class="sec">1. Problem Statement</h2>
+<p>Modern placement preparation platforms integrate multiple AI-driven workflows—resume parsing, ATS scoring, job description matching, mock interviews, and personalized learning roadmaps—across decoupled frontend and backend services. Without systematic quality assurance, such applications risk broken input validation, authorization leaks, inconsistent state transitions, and frontend–backend contract mismatches.</p>
+<p>Prior to this project, <strong>CareerPilot AI</strong> had <strong>zero automated test coverage</strong> and no formal test documentation. The objective of this project is to inspect, test, automate, document, and report on the existing full-stack application without altering production business logic or deployment configurations.</p>
+
+<h2 class="sec">2. Application Modules Under Test</h2>
+<p>CareerPilot AI is built with <strong>FastAPI (Python 3.13)</strong>, <strong>SQLAlchemy 2.0 (Async)</strong>, <strong>JWT (HS256)</strong>, and <strong>React 19 + TypeScript + Vite</strong>. Ten modules and 36 API routes were inspected and tested:</p>
+<table>
+  <thead><tr><th>#</th><th>Module</th><th>Frontend Route</th><th>Backend Prefix</th><th>Key Functionalities Tested</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>User Authentication</td><td><code>/login</code>, <code>/register</code></td><td><code>/api/v1/auth</code></td><td>Registration, login, JWT issuance, <code>/auth/me</code>, duplicate email (409)</td></tr>
+    <tr><td>2</td><td>Dashboard</td><td><code>/dashboard</code></td><td><code>/api/v1/dashboard</code></td><td>Aggregated metrics, activity feed, auth guard</td></tr>
+    <tr><td>3</td><td>Resume Analyzer</td><td><code>/resume</code></td><td><code>/api/v1/resume</code></td><td>PDF upload validation, multi-resume list, rename, set-active, delete, ATS score</td></tr>
+    <tr><td>4</td><td>Company Match</td><td><code>/company-match</code></td><td><code>/api/v1/jd</code>, <code>/match</code></td><td>Job title/company/JD validation, JD parsing, match &amp; skill gaps</td></tr>
+    <tr><td>5</td><td>Mock Interview</td><td><code>/interview</code></td><td><code>/api/v1/interview</code></td><td>Role &amp; company selection, custom inputs, session creation, evaluation</td></tr>
+    <tr><td>6</td><td>Learning Roadmap</td><td><code>/roadmap</code></td><td><code>/api/v1/roadmap</code></td><td>4-week roadmap generation, progress tracking (0–100%), status transitions</td></tr>
+    <tr><td>7</td><td>AI Career Copilot</td><td><code>/chat</code></td><td><code>/api/v1/chat</code></td><td>Prompt validation (1–4000 chars), history retrieval &amp; clearing, context</td></tr>
+    <tr><td>8</td><td>Analytics</td><td><code>/analytics</code></td><td><code>/api/v1/analytics</code></td><td>Weighted placement readiness analytics summary</td></tr>
+    <tr><td>9</td><td>User Profile</td><td><code>/profile</code></td><td><code>/api/v1/auth/profile</code></td><td>Academic details display and profile update API validation</td></tr>
+    <tr><td>10</td><td>Logout &amp; Security</td><td>Navigation</td><td>Middleware</td><td>Token clearing, route guards, HTTP security headers</td></tr>
+  </tbody>
+</table>
+
+<h2 class="sec">3. Testing Methodology and Test Case Design</h2>
+<p>The project followed the major stages of the <strong>Software Testing Life Cycle (STLC)</strong>:</p>
+<h3>3.1 Requirement and Application Understanding</h3>
+<p>Performed complete static analysis of all 8 backend routers, 7 ORM models, 8 Pydantic schemas, 9 services, and 10 React pages, documented in <code>PROJECT_ANALYSIS.md</code> (642 lines).</p>
+<h3>3.2 Test Planning</h3>
+<p>Prepared <code>01_Test_Plan/Test_Plan.md</code>, <code>Testing_Strategy.md</code>, and <code>Scope_and_Objectives.md</code> defining scope, entry/exit criteria, isolated local test environment (<code>127.0.0.1:8009</code> + temporary SQLite DB), and production-safety safeguards.</p>
+<h3>3.3 Test Case Design</h3>
+<p>Designed <strong>40 detailed functional test cases</strong> (<code>TC-001</code> to <code>TC-040</code>) in <code>02_Test_Case_Design/Functional_Test_Cases.xlsx</code> and <code>.md</code> covering all 10 modules (24 Priority-1, 16 Priority-2).</p>
+<h3>3.4 Testing Techniques Used</h3>
+<table>
+  <thead><tr><th>Technique</th><th>Deliverable</th><th>Coverage</th></tr></thead>
+  <tbody>
+    <tr><td>Equivalence Partitioning (EP)</td><td><code>Equivalence_Partitioning.md</code></td><td>12 partition sets (email, password, grad year, file type, JD, chat, UUID, JWT)</td></tr>
+    <tr><td>Boundary Value Analysis (BVA)</td><td><code>Boundary_Value_Analysis.md</code></td><td>9 boundary sets (password 7/8, name 1/2/255/256, year 2019–2036, progress -1/0/100/101, etc.)</td></tr>
+    <tr><td>Decision Table Testing (DT)</td><td><code>Decision_Table_Testing.md</code></td><td>7 tables (Login, Register, Upload, Match, Protected Access, Interview, Progress)</td></tr>
+    <tr><td>State Transition Testing (ST)</td><td><code>State_Transition_Testing.md</code></td><td>4 state machines (Auth, Interview Session, Resume Active, Roadmap Status)</td></tr>
+  </tbody>
+</table>
+
+<h2 class="sec">4. Test Automation</h2>
+<h3>4.1 Automation Tools and Technologies</h3>
+<p><strong>Python 3.13</strong>, <strong>pytest 9.2.0</strong>, <strong>requests 2.34.2</strong>, <strong>pytest-html 4.2.0</strong>, <strong>Selenium WebDriver 4.54.0</strong> (Page Object Model), <strong>python-dotenv 1.2.4</strong>, and <strong>openpyxl 3.1.5</strong>.</p>
+<h3>4.2 Automation Execution</h3>
+<ul>
+  <li><strong>API Automation (<code>05_Test_Automation/api_tests/</code>):</strong> 82 automated tests across 7 modules with session fixtures in <code>conftest.py</code>.</li>
+  <li><strong>UI Automation (<code>05_Test_Automation/selenium/</code>):</strong> 8 Page Object classes and 19 UI tests across 6 test files using explicit waits and failure screenshots.</li>
+</ul>
+
+<h2 class="sec">5. Test Execution Results and Analysis</h2>
+<p>Executed the automated API suite against an isolated local FastAPI server (<code>127.0.0.1:8009</code>) with <code>OPENROUTER_API_KEY=""</code> (no AI credits consumed):</p>
+<table>
+  <thead><tr><th>Suite / Metric</th><th>Total</th><th>Passed</th><th>Skipped / Blocked</th><th>Not Executed</th><th>Failed</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Automated API Suite (pytest)</strong></td><td>82</td><td><strong>75 (91.5%)</strong></td><td>7 (8.5% AI-dependent)</td><td>0</td><td><strong>0 (0.0%)</strong></td></tr>
+    <tr><td><strong>Functional Test Cases</strong></td><td>40</td><td><strong>29 (72.5%)</strong></td><td>9 (22.5% AI-dependent)</td><td>2 (5.0%)</td><td><strong>0 (0.0%)</strong></td></tr>
+  </tbody>
+</table>
+
+<h3>Live Application Screenshots</h3>
+<div class="shot"><img src="../07_Screenshots/01_Login_Page.png" alt="Login Page"><p>Figure 1: CareerPilot AI Login Page (/login)</p></div>
+<div class="shot"><img src="../07_Screenshots/02_Dashboard_Page.png" alt="Dashboard Page"><p>Figure 2: Authenticated Dashboard Page (/dashboard)</p></div>
+<div class="shot"><img src="../07_Screenshots/03_Resume_Analyzer_Page.png" alt="Resume Analyzer"><p>Figure 3: Resume Analyzer Upload &amp; Management (/resume)</p></div>
+<div class="shot"><img src="../07_Screenshots/04_Company_Match_Page.png" alt="Company Match"><p>Figure 4: Company Job Description Matcher (/company-match)</p></div>
+<div class="shot"><img src="../07_Screenshots/05_Mock_Interview_Page.png" alt="Mock Interview"><p>Figure 5: AI Mock Interview Configuration (/interview)</p></div>
+<div class="shot"><img src="../07_Screenshots/06_Profile_Page_ReadOnly_DEF005.png" alt="User Profile"><p>Figure 6: User Profile Page (/profile) — Read-Only UI Evidence for DEF-005</p></div>
+<div class="shot"><img src="../07_Screenshots/07_Swagger_API_Docs.png" alt="Swagger API Docs"><p>Figure 7: FastAPI Swagger UI (/docs) Showing All API Endpoints</p></div>
+
+<h2 class="sec">6. Defect Identification and Reporting</h2>
+<table>
+  <thead><tr><th>Defect ID</th><th>Title</th><th>Module</th><th>Severity</th><th>Priority</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td>DEF-001</td><td>JWT tokens remain valid after client-side logout (no server-side revocation)</td><td>Auth / Logout</td><td>Medium</td><td>P2</td><td>Open</td></tr>
+    <tr><td>DEF-002</td><td>Backend accepts passwords without uppercase or digit (Zod vs. Pydantic gap)</td><td>Auth / Register</td><td>Low</td><td>P3</td><td>Open</td></tr>
+    <tr><td>DEF-003</td><td>No rate limiting on <code>/api/v1/auth/login</code> and <code>/auth/register</code></td><td>Authentication</td><td>Medium</td><td>P2</td><td>Open</td></tr>
+    <tr><td>DEF-004</td><td>Inline <code>ALTER TABLE</code> SQL in startup code instead of Alembic migrations</td><td>Backend Core</td><td>Low</td><td>P3</td><td>Open</td></tr>
+    <tr><td>DEF-005</td><td>User Profile page is read-only despite <code>PUT /api/v1/auth/profile</code> existing</td><td>User Profile</td><td>Medium</td><td>P2</td><td>Open</td></tr>
+  </tbody>
+</table>
+
+<h2 class="sec">7. Project Deliverables and GitHub Repository</h2>
+<p><strong>GitHub Repository:</strong> <a href="https://github.com/MPPavanKumar/software-testing">https://github.com/MPPavanKumar/software-testing</a> (Branch: <code>software-testing-portfolio</code>)</p>
+<p>Includes <code>01_Test_Plan/</code>, <code>02_Test_Case_Design/</code> (Excel + MD), <code>03_Test_Execution/</code> (Excel + MD), <code>04_Defect_Reports/</code> (Excel + MD), <code>05_Test_Automation/</code> (pytest API + Selenium POM + HTML report), <code>06_Test_Reports/</code>, and <code>07_Screenshots/</code>.</p>
+
+<h2 class="sec">8. Conclusion and Results</h2>
+<p>This project transformed <strong>CareerPilot AI</strong> into a complete, reproducible Software Testing &amp; Automation Portfolio. All 10 modules were analyzed, 40 functional test cases were designed using EP, BVA, Decision Tables, and State Transitions, 75/75 non-AI automated API tests passed in 16.72s, 7 live application screenshots were captured, and 5 real defects were documented with zero impact on production deployment.</p>
+
+</body>
+</html>
